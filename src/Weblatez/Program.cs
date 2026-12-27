@@ -10,6 +10,9 @@ internal static class Program
     [DllImport("kernel32.dll")]
     private static extern bool AttachConsole(int dwProcessId);
 
+    [DllImport("kernel32.dll")]
+    private static extern ushort SetThreadUILanguage(ushort langId);
+
     [STAThread]
     private static int Main(string[] args)
     {
@@ -19,6 +22,10 @@ internal static class Program
         {
             AttachConsole(AttachParentProcess);
         }
+
+        // Keep the system-provided file dialogs in English regardless of the
+        // Windows display language. Message box buttons still follow the system language.
+        SetThreadUILanguage(0x0409);
 
         ApplicationConfiguration.Initialize();
 
@@ -36,7 +43,7 @@ internal static class Program
         var initialFile = args.Length > 0 ? args[0] : null;
         if (initialFile != null && initialFile.StartsWith("-", StringComparison.Ordinal))
         {
-            Console.Error.WriteLine("未知参数：" + initialFile);
+            Console.Error.WriteLine("Unknown argument: " + initialFile);
             ShowHelp();
             return 2;
         }
@@ -49,7 +56,7 @@ internal static class Program
     {
         if (args.Length < 3)
         {
-            Console.Error.WriteLine("用法：weblatez.exe --export <input.md> <output.png> [--scale <倍率>]");
+            Console.Error.WriteLine("Usage: weblatez.exe --export <input.md> <output.png> [--scale <factor>]");
             return 2;
         }
 
@@ -64,21 +71,21 @@ internal static class Program
                 if (!double.TryParse(args[i + 1], NumberStyles.Float, CultureInfo.InvariantCulture, out scale) ||
                     scale <= 0 || scale > 4)
                 {
-                    Console.Error.WriteLine("--scale 必须是大于 0 且不超过 4 的数字。");
+                    Console.Error.WriteLine("--scale must be a number greater than 0 and no more than 4.");
                     return 2;
                 }
                 i++;
             }
             else
             {
-                Console.Error.WriteLine("未知参数：" + args[i]);
+                Console.Error.WriteLine("Unknown argument: " + args[i]);
                 return 2;
             }
         }
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine("找不到输入文件：" + inputPath);
+            Console.Error.WriteLine("Input file not found: " + inputPath);
             return 2;
         }
 
@@ -89,7 +96,7 @@ internal static class Program
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine("无法读取输入文件：" + ex.Message);
+            Console.Error.WriteLine("Could not read the input file: " + ex.Message);
             return 2;
         }
 
@@ -98,28 +105,28 @@ internal static class Program
 
         if (form.ExitCode != 0)
         {
-            Console.Error.WriteLine("导出失败：" + (form.ErrorMessage ?? "未知错误"));
+            Console.Error.WriteLine("Export failed: " + (form.ErrorMessage ?? "unknown error"));
             return form.ExitCode;
         }
 
         var result = form.Result;
         Console.WriteLine(result != null
-            ? $"已导出 PNG：{result.Path}（{result.WidthPx} × {result.HeightPx} 像素，倍率 {result.Scale:0.##}）"
-            : "已导出 PNG。");
+            ? $"Exported PNG: {result.Path} ({result.WidthPx} × {result.HeightPx} px, scale {result.Scale:0.##})"
+            : "Exported PNG.");
         return 0;
     }
 
     private static void ShowHelp()
     {
-        Console.WriteLine("weblatez 1.0.0 - Markdown + LaTeX 公式渲染器");
+        Console.WriteLine("weblatez 1.0.0 - Markdown + LaTeX math renderer");
         Console.WriteLine();
-        Console.WriteLine("用法：");
-        Console.WriteLine("  weblatez.exe [文档.md]                         打开图形界面（可附带要打开的文档）");
+        Console.WriteLine("Usage:");
+        Console.WriteLine("  weblatez.exe [document.md]                      Open the GUI (optionally with a document)");
         Console.WriteLine("  weblatez.exe --export <input.md> <output.png> [--scale 2]");
-        Console.WriteLine("                                                 无界面导出整篇文档为 PNG，默认 2 倍分辨率");
-        Console.WriteLine("  weblatez.exe --help                            显示本帮助");
+        Console.WriteLine("                                                 Export the whole document to PNG without a window (default 2x)");
+        Console.WriteLine("  weblatez.exe --help                            Show this help");
         Console.WriteLine();
-        Console.WriteLine("图形界面快捷键：Ctrl+N 新建，Ctrl+O 打开，Ctrl+S 保存，Ctrl+E 导出 PNG，");
-        Console.WriteLine("                F5 重新渲染，F9 隐藏/显示编辑区。");
+        Console.WriteLine("GUI shortcuts: Ctrl+N New, Ctrl+O Open, Ctrl+S Save, Ctrl+E Export PNG,");
+        Console.WriteLine("                F5 Re-render, F9 Hide/Show editor.");
     }
 }

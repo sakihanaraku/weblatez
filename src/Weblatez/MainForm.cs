@@ -10,7 +10,7 @@ public sealed class MainForm : Form
 {
     private const string AppName = "weblatez";
     private const string FileFilter =
-        "Markdown / LaTeX 文本 (*.md;*.markdown;*.tex;*.txt)|*.md;*.markdown;*.tex;*.txt|所有文件 (*.*)|*.*";
+        "Markdown / LaTeX text (*.md;*.markdown;*.tex;*.txt)|*.md;*.markdown;*.tex;*.txt|All files (*.*)|*.*";
 
     private readonly string? _initialFile;
 
@@ -88,36 +88,36 @@ public sealed class MainForm : Form
         _menu.Dock = DockStyle.Fill;
         _menu.AutoSize = true;
 
-        var fileMenu = new ToolStripMenuItem("文件(&F)");
-        fileMenu.DropDownItems.Add(CreateMenuItem("新建(&N)", Keys.Control | Keys.N, (_, _) => NewDocument()));
-        fileMenu.DropDownItems.Add(CreateMenuItem("打开(&O)...", Keys.Control | Keys.O, (_, _) => OpenDocument()));
+        var fileMenu = new ToolStripMenuItem("&File");
+        fileMenu.DropDownItems.Add(CreateMenuItem("&New", Keys.Control | Keys.N, (_, _) => NewDocument()));
+        fileMenu.DropDownItems.Add(CreateMenuItem("&Open...", Keys.Control | Keys.O, (_, _) => OpenDocument()));
         fileMenu.DropDownItems.Add(new ToolStripSeparator());
-        fileMenu.DropDownItems.Add(CreateMenuItem("保存(&S)", Keys.Control | Keys.S, (_, _) => SaveDocument()));
-        fileMenu.DropDownItems.Add(CreateMenuItem("另存为(&A)...", Keys.Control | Keys.Shift | Keys.S, (_, _) => SaveDocumentAs()));
+        fileMenu.DropDownItems.Add(CreateMenuItem("&Save", Keys.Control | Keys.S, (_, _) => SaveDocument()));
+        fileMenu.DropDownItems.Add(CreateMenuItem("Save &As...", Keys.Control | Keys.Shift | Keys.S, (_, _) => SaveDocumentAs()));
         fileMenu.DropDownItems.Add(new ToolStripSeparator());
-        fileMenu.DropDownItems.Add(CreateMenuItem("导出 PNG(&E)...", Keys.Control | Keys.E, async (_, _) => await ExportPngAsync()));
+        fileMenu.DropDownItems.Add(CreateMenuItem("&Export PNG...", Keys.Control | Keys.E, async (_, _) => await ExportPngAsync()));
         fileMenu.DropDownItems.Add(new ToolStripSeparator());
-        fileMenu.DropDownItems.Add(CreateMenuItem("退出(&X)", Keys.None, (_, _) => Close()));
+        fileMenu.DropDownItems.Add(CreateMenuItem("E&xit", Keys.None, (_, _) => Close()));
 
-        var editMenu = new ToolStripMenuItem("编辑(&E)");
-        var undoItem = CreateMenuItem("撤销(&U)", Keys.Control | Keys.Z, (_, _) =>
+        var editMenu = new ToolStripMenuItem("&Edit");
+        var undoItem = CreateMenuItem("&Undo", Keys.Control | Keys.Z, (_, _) =>
         {
             if (_editor.CanUndo)
             {
                 _editor.Undo();
             }
         });
-        var redoItem = CreateMenuItem("重做(&R)", Keys.Control | Keys.Y, (_, _) =>
+        var redoItem = CreateMenuItem("&Redo", Keys.Control | Keys.Y, (_, _) =>
         {
             if (_editor.CanRedo)
             {
                 _editor.Redo();
             }
         });
-        var cutItem = CreateMenuItem("剪切(&T)", Keys.Control | Keys.X, (_, _) => _editor.Cut());
-        var copyItem = CreateMenuItem("复制(&C)", Keys.Control | Keys.C, (_, _) => _editor.Copy());
-        var pasteItem = CreateMenuItem("粘贴(&P)", Keys.Control | Keys.V, (_, _) => PastePlainText());
-        var selectAllItem = CreateMenuItem("全选(&A)", Keys.Control | Keys.A, (_, _) => _editor.SelectAll());
+        var cutItem = CreateMenuItem("Cu&t", Keys.Control | Keys.X, (_, _) => _editor.Cut());
+        var copyItem = CreateMenuItem("&Copy", Keys.Control | Keys.C, (_, _) => _editor.Copy());
+        var pasteItem = CreateMenuItem("&Paste", Keys.Control | Keys.V, (_, _) => PastePlainText());
+        var selectAllItem = CreateMenuItem("Select &All", Keys.Control | Keys.A, (_, _) => _editor.SelectAll());
 
         editMenu.DropDownOpening += (_, _) =>
         {
@@ -134,20 +134,20 @@ public sealed class MainForm : Form
             undoItem, redoItem, new ToolStripSeparator(), cutItem, copyItem, pasteItem, new ToolStripSeparator(), selectAllItem
         });
 
-        var viewMenu = new ToolStripMenuItem("视图(&V)");
-        viewMenu.DropDownItems.Add(CreateMenuItem("重新渲染(&R)", Keys.F5, async (_, _) => await RefreshPreviewAsync()));
-        _toggleEditorItem = new ToolStripMenuItem("隐藏编辑区(&E)") { ShortcutKeys = Keys.F9 };
+        var viewMenu = new ToolStripMenuItem("&View");
+        viewMenu.DropDownItems.Add(CreateMenuItem("&Re-render", Keys.F5, async (_, _) => await RefreshPreviewAsync()));
+        _toggleEditorItem = new ToolStripMenuItem("&Hide Editor") { ShortcutKeys = Keys.F9 };
         _toggleEditorItem.Click += (_, _) => ToggleEditor();
         viewMenu.DropDownOpening += (_, _) =>
         {
             _toggleEditorItem.Checked = _split.Panel1Collapsed;
-            _toggleEditorItem.Text = _split.Panel1Collapsed ? "显示编辑区(&E)" : "隐藏编辑区(&E)";
+            _toggleEditorItem.Text = _split.Panel1Collapsed ? "&Show Editor" : "&Hide Editor";
         };
         viewMenu.DropDownItems.Add(_toggleEditorItem);
 
-        var helpMenu = new ToolStripMenuItem("帮助(&H)");
-        helpMenu.DropDownItems.Add(CreateMenuItem("语法说明(&S)", Keys.None, (_, _) => ShowSyntaxHelp()));
-        helpMenu.DropDownItems.Add(CreateMenuItem("关于 weblatez(&A)", Keys.None, (_, _) => ShowAbout()));
+        var helpMenu = new ToolStripMenuItem("&Help");
+        helpMenu.DropDownItems.Add(CreateMenuItem("&Syntax Help", Keys.None, (_, _) => ShowSyntaxHelp()));
+        helpMenu.DropDownItems.Add(CreateMenuItem("&About weblatez", Keys.None, (_, _) => ShowAbout()));
 
         _menu.Items.AddRange(new ToolStripItem[] { fileMenu, editMenu, viewMenu, helpMenu });
     }
@@ -170,11 +170,11 @@ public sealed class MainForm : Form
         _toolBar.AutoSize = true;
         _toolBar.Padding = new Padding(4, 2, 4, 2);
 
-        ConfigureButton(_btnNew, "新建", "新建空白文档 (Ctrl+N)", (_, _) => NewDocument());
-        ConfigureButton(_btnOpen, "打开", "打开 Markdown / LaTeX 文档 (Ctrl+O)", (_, _) => OpenDocument());
-        ConfigureButton(_btnSave, "保存", "保存文档 (Ctrl+S)", (_, _) => SaveDocument());
-        ConfigureButton(_btnExport, "导出 PNG", "把整篇文档导出为 PNG 图片 (Ctrl+E)", async (_, _) => await ExportPngAsync());
-        ConfigureButton(_btnRefresh, "刷新", "重新渲染预览 (F5)", async (_, _) => await RefreshPreviewAsync());
+        ConfigureButton(_btnNew, "New", "New blank document (Ctrl+N)", (_, _) => NewDocument());
+        ConfigureButton(_btnOpen, "Open", "Open a Markdown / LaTeX document (Ctrl+O)", (_, _) => OpenDocument());
+        ConfigureButton(_btnSave, "Save", "Save the document (Ctrl+S)", (_, _) => SaveDocument());
+        ConfigureButton(_btnExport, "Export PNG", "Export the whole document as a PNG image (Ctrl+E)", async (_, _) => await ExportPngAsync());
+        ConfigureButton(_btnRefresh, "Refresh", "Re-render the preview (F5)", async (_, _) => await RefreshPreviewAsync());
 
         _toolBar.Items.AddRange(new ToolStripItem[]
         {
@@ -199,11 +199,11 @@ public sealed class MainForm : Form
 
         _statusMessage.Spring = true;
         _statusMessage.TextAlign = ContentAlignment.MiddleLeft;
-        _statusMessage.Text = "就绪";
+        _statusMessage.Text = "Ready";
 
-        ConfigureStatusLabel(_statusStats, "公式 0");
-        ConfigureStatusLabel(_statusCaret, "行 1, 列 1");
-        ConfigureStatusLabel(_statusLength, "0 字符");
+        ConfigureStatusLabel(_statusStats, "Math 0");
+        ConfigureStatusLabel(_statusCaret, "Ln 1, Col 1");
+        ConfigureStatusLabel(_statusLength, "0 chars");
 
         _status.Items.AddRange(new ToolStripItem[] { _statusMessage, _statusStats, _statusCaret, _statusLength });
     }
@@ -255,7 +255,7 @@ public sealed class MainForm : Form
 
     private void BuildEditorContextMenu()
     {
-        var undoItem = new ToolStripMenuItem("撤销");
+        var undoItem = new ToolStripMenuItem("Undo");
         undoItem.Click += (_, _) =>
         {
             if (_editor.CanUndo)
@@ -263,7 +263,7 @@ public sealed class MainForm : Form
                 _editor.Undo();
             }
         };
-        var redoItem = new ToolStripMenuItem("重做");
+        var redoItem = new ToolStripMenuItem("Redo");
         redoItem.Click += (_, _) =>
         {
             if (_editor.CanRedo)
@@ -271,13 +271,13 @@ public sealed class MainForm : Form
                 _editor.Redo();
             }
         };
-        var cutItem = new ToolStripMenuItem("剪切");
+        var cutItem = new ToolStripMenuItem("Cut");
         cutItem.Click += (_, _) => _editor.Cut();
-        var copyItem = new ToolStripMenuItem("复制");
+        var copyItem = new ToolStripMenuItem("Copy");
         copyItem.Click += (_, _) => _editor.Copy();
-        var pasteItem = new ToolStripMenuItem("粘贴");
+        var pasteItem = new ToolStripMenuItem("Paste");
         pasteItem.Click += (_, _) => PastePlainText();
-        var selectAllItem = new ToolStripMenuItem("全选");
+        var selectAllItem = new ToolStripMenuItem("Select All");
         selectAllItem.Click += (_, _) => _editor.SelectAll();
 
         _editorMenu.Items.AddRange(new ToolStripItem[]
@@ -368,7 +368,7 @@ public sealed class MainForm : Form
                 LoadFile(_initialFile);
                 return;
             }
-            MessageBox.Show(this, "找不到文件：\n" + _initialFile, AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(this, "File not found:\n" + _initialFile, AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
         LoadSample();
     }
@@ -382,17 +382,17 @@ public sealed class MainForm : Form
         }
         catch
         {
-            sample = "# weblatez\n\n输入 Markdown 与 LaTeX 公式，例如 $E = mc^2$。\n";
+            sample = "# weblatez\n\nType Markdown and LaTeX math, for example $E = mc^2$.\n";
         }
         LoadTextIntoEditor(sample, null);
-        SetStatus("就绪");
+        SetStatus("Ready");
     }
 
     private async Task InitializeWebViewAsync()
     {
         try
         {
-            SetStatus("正在初始化预览引擎…");
+            SetStatus("Initializing the preview engine…");
 
             // First try with the normal Chromium sandbox. Some locked-down or
             // automated Windows sessions cannot start sandboxed renderers; in
@@ -404,7 +404,7 @@ public sealed class MainForm : Form
                 {
                     if (disableSandbox)
                     {
-                        SetStatus("正在使用兼容模式初始化预览引擎…");
+                        SetStatus("Initializing the preview engine in compatibility mode…");
                     }
 
                     await WebViewBootstrap.InitializeAsync(_webView, disableSandbox);
@@ -425,7 +425,7 @@ public sealed class MainForm : Form
             _webReady = true;
             if (!IsDisposed && !_isExporting)
             {
-                SetStatus("就绪");
+                SetStatus("Ready");
             }
         }
         catch (Exception ex)
@@ -435,10 +435,10 @@ public sealed class MainForm : Form
             {
                 return;
             }
-            SetStatus("预览引擎初始化失败");
-            var message = "无法初始化预览引擎：\n\n" + ex.Message +
-                          "\n\n请确认系统已安装 Microsoft Edge WebView2 Runtime。\n" +
-                          "下载地址：https://developer.microsoft.com/microsoft-edge/webview2/";
+            SetStatus("Preview engine initialization failed");
+            var message = "Could not initialize the preview engine:\n\n" + ex.Message +
+                          "\n\nMake sure Microsoft Edge WebView2 Runtime is installed.\n" +
+                          "Download: https://developer.microsoft.com/microsoft-edge/webview2/";
             MessageBox.Show(this, message, AppName, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -466,8 +466,8 @@ public sealed class MainForm : Form
                     if (!_isExporting)
                     {
                         SetStatus(errorCount > 0
-                            ? $"已渲染，发现 {errorCount} 处 LaTeX 错误"
-                            : "已渲染");
+                            ? $"Rendered, {errorCount} LaTeX error{(errorCount == 1 ? string.Empty : "s")} found"
+                            : "Rendered");
                     }
                     break;
 
@@ -579,7 +579,7 @@ public sealed class MainForm : Form
 
         _renderTimer.Stop();
         _renderTimer.Start();
-        SetStatus("正在编辑…");
+        SetStatus("Editing…");
     }
 
     private async void RenderTimer_Tick(object? sender, EventArgs e)
@@ -600,7 +600,7 @@ public sealed class MainForm : Form
             await WebViewBootstrap.SetMarkdownAsync(_webView.CoreWebView2, _editor.Text);
             if (updateStatus && !_isExporting)
             {
-                SetStatus("已渲染");
+                SetStatus("Rendered");
             }
             return true;
         }
@@ -608,7 +608,7 @@ public sealed class MainForm : Form
         {
             if (!IsDisposed)
             {
-                SetStatus("渲染失败：" + ex.Message);
+                SetStatus("Render failed: " + ex.Message);
             }
             return false;
         }
@@ -622,7 +622,7 @@ public sealed class MainForm : Form
         }
         if (!_webReady)
         {
-            SetStatus("预览引擎尚未就绪");
+            SetStatus("The preview engine is not ready yet");
             return;
         }
         _renderTimer.Stop();
@@ -631,7 +631,7 @@ public sealed class MainForm : Form
 
     private void UpdateTitle()
     {
-        var name = _currentPath != null ? Path.GetFileName(_currentPath) : "未命名";
+        var name = _currentPath != null ? Path.GetFileName(_currentPath) : "Untitled";
         Text = $"{name}{(_dirty ? " *" : string.Empty)} - {AppName}";
     }
 
@@ -645,17 +645,17 @@ public sealed class MainForm : Form
         var line = _editor.GetLineFromCharIndex(position);
         var lineStart = _editor.GetFirstCharIndexFromLine(line);
         var column = lineStart >= 0 ? position - lineStart + 1 : 1;
-        _statusCaret.Text = $"行 {line + 1}, 列 {column}";
+        _statusCaret.Text = $"Ln {line + 1}, Col {column}";
     }
 
     private void UpdateLengthStatus()
     {
-        _statusLength.Text = $"{_editor.TextLength} 字符";
+        _statusLength.Text = $"{_editor.TextLength} chars";
     }
 
     private void UpdateStats(int mathCount, int errorCount)
     {
-        _statusStats.Text = errorCount > 0 ? $"公式 {mathCount}，错误 {errorCount}" : $"公式 {mathCount}";
+        _statusStats.Text = errorCount > 0 ? $"Math {mathCount}, {errorCount} error{(errorCount == 1 ? string.Empty : "s")}" : $"Math {mathCount}";
         _statusStats.ForeColor = errorCount > 0 ? Color.Firebrick : SystemColors.ControlText;
     }
 
@@ -672,7 +672,7 @@ public sealed class MainForm : Form
             return;
         }
         _split.Panel1Collapsed = !_split.Panel1Collapsed;
-        SetStatus(_split.Panel1Collapsed ? "已隐藏编辑区（按 F9 恢复）" : "已显示编辑区");
+        SetStatus(_split.Panel1Collapsed ? "Editor hidden (press F9 to show it)" : "Editor shown");
         if (!_split.Panel1Collapsed)
         {
             _editor.Focus();
@@ -688,7 +688,7 @@ public sealed class MainForm : Form
             return;
         }
         LoadTextIntoEditor(string.Empty, null);
-        SetStatus("已新建空白文档");
+        SetStatus("New blank document created");
         _editor.Focus();
     }
 
@@ -701,7 +701,7 @@ public sealed class MainForm : Form
 
         using var dialog = new OpenFileDialog
         {
-            Title = "打开文档",
+            Title = "Open Document",
             Filter = FileFilter,
             CheckFileExists = true,
             Multiselect = false,
@@ -719,11 +719,11 @@ public sealed class MainForm : Form
         {
             var text = File.ReadAllText(path);
             LoadTextIntoEditor(text, Path.GetFullPath(path));
-            SetStatus("已打开：" + _currentPath);
+            SetStatus("Opened: " + _currentPath);
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, "无法打开文件：\n\n" + ex.Message, AppName, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(this, "Could not open file:\n\n" + ex.Message, AppName, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
@@ -777,13 +777,13 @@ public sealed class MainForm : Form
 
         using var dialog = new SaveFileDialog
         {
-            Title = "保存文档",
-            Filter = "Markdown 文档 (*.md)|*.md|LaTeX 文本 (*.tex)|*.tex|文本文件 (*.txt)|*.txt|所有文件 (*.*)|*.*",
+            Title = "Save Document",
+            Filter = "Markdown document (*.md)|*.md|LaTeX text (*.tex)|*.tex|Text file (*.txt)|*.txt|All files (*.*)|*.*",
             DefaultExt = "md",
             AddExtension = true,
             OverwritePrompt = true,
             RestoreDirectory = true,
-            FileName = _currentPath != null ? Path.GetFileName(_currentPath) : "未命名.md"
+            FileName = _currentPath != null ? Path.GetFileName(_currentPath) : "Untitled.md"
         };
         if (dialog.ShowDialog(this) != DialogResult.OK)
         {
@@ -800,12 +800,12 @@ public sealed class MainForm : Form
             _currentPath = Path.GetFullPath(path);
             _dirty = false;
             UpdateTitle();
-            SetStatus("已保存：" + _currentPath);
+            SetStatus("Saved: " + _currentPath);
             return true;
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, "无法保存文件：\n\n" + ex.Message, AppName, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(this, "Could not save file:\n\n" + ex.Message, AppName, MessageBoxButtons.OK, MessageBoxIcon.Error);
             return false;
         }
     }
@@ -819,7 +819,7 @@ public sealed class MainForm : Form
 
         var result = MessageBox.Show(
             this,
-            "文档已修改，是否保存更改？",
+            "The document has been modified. Save changes?",
             AppName,
             MessageBoxButtons.YesNoCancel,
             MessageBoxIcon.Question,
@@ -899,7 +899,7 @@ public sealed class MainForm : Form
         }
         if (!_webReady || _webView.CoreWebView2 == null)
         {
-            MessageBox.Show(this, "预览引擎尚未就绪，请稍后再试。", AppName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(this, "The preview engine is not ready yet. Please try again in a moment.", AppName, MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
 
@@ -909,16 +909,16 @@ public sealed class MainForm : Form
             return;
         }
 
-        var baseName = _currentPath != null ? Path.GetFileNameWithoutExtension(_currentPath) : "未命名";
+        var baseName = _currentPath != null ? Path.GetFileNameWithoutExtension(_currentPath) : "Untitled";
         if (string.IsNullOrWhiteSpace(baseName))
         {
-            baseName = "未命名";
+            baseName = "Untitled";
         }
 
         using var dialog = new SaveFileDialog
         {
-            Title = "导出 PNG",
-            Filter = "PNG 图片 (*.png)|*.png",
+            Title = "Export PNG",
+            Filter = "PNG image (*.png)|*.png",
             DefaultExt = "png",
             AddExtension = true,
             OverwritePrompt = true,
@@ -932,21 +932,21 @@ public sealed class MainForm : Form
 
         _isExporting = true;
         SetBusy(true);
-        SetStatus("正在导出 PNG…");
+        SetStatus("Exporting PNG…");
         try
         {
             var result = await PngExportService.ExportAsync(_webView.CoreWebView2, 2.0, dialog.FileName);
-            var message = $"已导出 PNG：{result.WidthPx} × {result.HeightPx} 像素";
+            var message = $"Exported PNG: {result.WidthPx} × {result.HeightPx} px";
             if (result.ScaleCapped)
             {
-                message += "（文档过长，已自动降低导出倍率）";
+                message += " (document too long; export scale reduced automatically)";
             }
             SetStatus(message + " · " + result.Path);
         }
         catch (Exception ex)
         {
-            SetStatus("导出失败");
-            MessageBox.Show(this, "导出 PNG 失败：\n\n" + ex.Message, AppName, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            SetStatus("Export failed");
+            MessageBox.Show(this, "Failed to export PNG:\n\n" + ex.Message, AppName, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally
         {
@@ -981,29 +981,29 @@ public sealed class MainForm : Form
     private void ShowSyntaxHelp()
     {
         const string text =
-            "公式写法：\n" +
-            "  行内公式：$...$ 或 \\(...\\)\n" +
-            "  独立公式：$$...$$、\\[...\\]、\\begin{equation}...\\end{equation}\n" +
-            "  多行环境：\\begin{aligned}、\\begin{align}、\\begin{pmatrix}、\\begin{cases} 等\n\n" +
-            "Markdown：标题、列表、引用、表格、代码块、链接、图片等常用语法。\n\n" +
-            "说明：\n" +
-            "  · 代码块和行内代码中的内容不会被解析为公式。\n" +
-            "  · 原始 HTML 标签按普通文本显示。\n" +
-            "  · 公式由 KaTeX 渲染，支持其命令子集（例如不支持 \\label、\\ref）。\n" +
-            "  · 公式写错时会在预览原位置显示错误信息，不影响其他内容。\n\n" +
-            "快捷键：Ctrl+N 新建，Ctrl+O 打开，Ctrl+S 保存，Ctrl+E 导出 PNG，\n" +
-            "        F5 重新渲染，F9 隐藏/显示编辑区。";
-        MessageBox.Show(this, text, "语法说明 - " + AppName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            "Math syntax:\n" +
+            "  Inline math: $...$ or \\(...\\)\n" +
+            "  Display math: $$...$$, \\[...\\], \\begin{equation}...\\end{equation}\n" +
+            "  Multi-line environments: \\begin{aligned}, \\begin{align}, \\begin{pmatrix}, \\begin{cases}, ...\n\n" +
+            "Markdown: headings, lists, quotes, tables, code blocks, links, images and other common syntax.\n\n" +
+            "Notes:\n" +
+            "  - Content inside code blocks and inline code is never parsed as math.\n" +
+            "  - Raw HTML tags are shown as plain text.\n" +
+            "  - Math is rendered by KaTeX, which supports a subset of LaTeX commands (for example \\label and \\ref are not supported).\n" +
+            "  - A math error is shown in place in the preview and does not affect the rest of the document.\n\n" +
+            "Shortcuts: Ctrl+N New, Ctrl+O Open, Ctrl+S Save, Ctrl+E Export PNG,\n" +
+            "           F5 Re-render, F9 Hide/Show editor.";
+        MessageBox.Show(this, text, "Syntax Help - " + AppName, MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     private void ShowAbout()
     {
         const string text =
             "weblatez 1.0.0\n\n" +
-            "一个简洁的 Markdown + LaTeX 数学公式渲染器，可把整篇文档导出为 PNG 图片。\n\n" +
-            "渲染组件：markdown-it (MIT)、KaTeX (MIT)\n" +
-            "预览引擎：Microsoft Edge WebView2\n" +
-            "窗口界面：Windows Forms (.NET 8)";
-        MessageBox.Show(this, text, "关于 " + AppName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            "A small Markdown + LaTeX math renderer that can export a whole document as a PNG image.\n\n" +
+            "Rendering: markdown-it (MIT), KaTeX (MIT)\n" +
+            "Preview engine: Microsoft Edge WebView2\n" +
+            "Windowing: Windows Forms (.NET 8)";
+        MessageBox.Show(this, text, "About " + AppName, MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 }

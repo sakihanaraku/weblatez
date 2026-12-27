@@ -56,7 +56,7 @@ public static class PngExportService
 
             if (string.IsNullOrWhiteSpace(rectJson) || rectJson == "null")
             {
-                throw new InvalidOperationException("无法进入导出布局，预览页面可能尚未就绪。");
+                throw new InvalidOperationException("Could not enter the export layout; the preview page may not be ready yet.");
             }
 
             double x, y, width, height, jsScale;
@@ -72,13 +72,13 @@ public static class PngExportService
 
             if (width <= 0 || height <= 0)
             {
-                throw new InvalidOperationException("文档内容尺寸无效，无法导出。");
+                throw new InvalidOperationException("The document has an invalid content size and cannot be exported.");
             }
 
             var scale = Math.Min(jsScale, Math.Min(MaxDimension / width, MaxDimension / height));
             if (scale <= 0)
             {
-                throw new InvalidOperationException("文档过长，无法按当前尺寸导出。");
+                throw new InvalidOperationException("The document is too long to export at the current size.");
             }
 
             var parameters = JsonSerializer.Serialize(new Dictionary<string, object?>
@@ -102,20 +102,20 @@ public static class PngExportService
             {
                 if (!shotDoc.RootElement.TryGetProperty("data", out var dataElement))
                 {
-                    throw new InvalidOperationException("浏览器没有返回截图数据。");
+                    throw new InvalidOperationException("The browser returned no screenshot data.");
                 }
                 base64 = dataElement.GetString();
             }
 
             if (string.IsNullOrEmpty(base64))
             {
-                throw new InvalidOperationException("浏览器返回了空的截图数据。");
+                throw new InvalidOperationException("The browser returned empty screenshot data.");
             }
 
             var bytes = Convert.FromBase64String(base64);
             if (bytes.Length < 24 || bytes[0] != 0x89 || bytes[1] != 0x50 || bytes[2] != 0x4E || bytes[3] != 0x47)
             {
-                throw new InvalidOperationException("浏览器返回的数据不是有效的 PNG 图片。");
+                throw new InvalidOperationException("The data returned by the browser is not a valid PNG image.");
             }
 
             var actualWidth = BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(16, 4));

@@ -1,25 +1,25 @@
-# weblatez 示例文档
+# weblatez sample document
 
-这是一个把 **Markdown** 与 **LaTeX 数学公式** 放在一起渲染的示例。行内公式可以写成 `$e^{i\pi}+1=0$`，效果是 $e^{i\pi}+1=0$；也支持 `\(a^2+b^2=c^2\)` 的写法：\(a^2+b^2=c^2\)。
+This sample renders **Markdown** and **LaTeX math** together. Inline math can be written as `$e^{i\pi}+1=0$`, which renders as $e^{i\pi}+1=0$; `\(...\)` style delimiters work as well: \(a^2+b^2=c^2\).
 
-## 二次方程求根公式
+## Quadratic formula
 
-对于一元二次方程 $ax^2+bx+c=0\ (a\neq 0)$，它的两个根为：
+For the quadratic equation $ax^2+bx+c=0\ (a\neq 0)$, the two roots are:
 
 $$
 x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
 $$
 
-## 多行公式
+## Multi-line equations
 
-`\begin{aligned}` 环境可以让等号对齐，例如高斯积分与欧拉公式：
+The `\begin{aligned}` environment aligns the equals signs, for example the Gaussian integral and Euler identity:
 
 \begin{aligned}
 \int_{-\infty}^{+\infty} e^{-x^2}\,dx &= \sqrt{\pi} \\
 e^{i\pi} + 1 &= 0
 \end{aligned}
 
-## 矩阵与分段函数
+## Matrices and piecewise functions
 
 $$
 A = \begin{pmatrix}
@@ -34,23 +34,23 @@ x^2, & x \ge 0 \\
 \end{cases}
 $$
 
-## 常用 Markdown
+## Common Markdown
 
-- 标题、列表、引用、表格和代码块都可以正常使用
-- 公式支持 `$...$`、`$$...$$`、`\(...\)`、`\[...\]` 以及 `\begin{...}` 环境
-- 代码块里的内容不会被当作公式解析
+- Headings, lists, quotes, tables and code blocks all work
+- Math supports `$...$`, `$$...$$`, `\(...\)`, `\[...\]` and `\begin{...}` environments
+- Content inside code blocks is never parsed as math
 
-> 数学是科学的大门和钥匙。
+> Mathematics is the door and key of the sciences.
 
-| 函数 | 表达式 | 定义域 |
+| Function | Expression | Domain |
 | --- | --- | --- |
-| 正弦 | $\sin x$ | $\mathbb{R}$ |
-| 对数 | $\ln x$ | $x > 0$ |
-| 绝对值 | $\lvert x \rvert$ | $\mathbb{R}$ |
+| Sine | $\sin x$ | $\mathbb{R}$ |
+| Logarithm | $\ln x$ | $x > 0$ |
+| Absolute value | $\lvert x \rvert$ | $\mathbb{R}$ |
 
 ```latex
-% 代码块中的内容保持原样
+% content inside a code block is left as-is
 \sum_{k=1}^{n} k = \frac{n(n+1)}{2}
 ```
 
-当公式写错时，预览会在原位置显示错误信息，而不会影响文档的其他部分。
+When a formula is wrong, the preview shows the error in place without affecting the rest of the document.

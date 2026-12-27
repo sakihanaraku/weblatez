@@ -1,122 +1,122 @@
 # weblatez
 
-一个专注于 **Markdown + LaTeX 数学公式** 的轻量 Windows 桌面渲染器：左边写文档，右边实时预览公式，完成后可把整篇文档导出为高分辨率 PNG。
+A lightweight Windows desktop renderer focused on **Markdown + LaTeX math**: write on the left, watch the formulas render live on the right, and export the whole document as a high-resolution PNG when you are done.
 
-界面只使用 Windows 原生窗口、菜单栏、工具栏和状态栏，不做自定义标题栏或花哨皮肤。
+The interface uses only native Windows controls (menu bar, tool bar, status bar and system dialogs), with no custom title bar or fancy skin.
 
-![weblatez 界面截图](docs/screenshot.png)
+![weblatez screenshot](docs/screenshot.png)
 
-## 功能
+## Features
 
-- **实时预览**：编辑 Markdown 时自动重新渲染，无需手动刷新。
-- **数学公式**：支持行内与独立公式，使用 KaTeX 渲染，清晰度与网页公式一致。
-- **PNG 导出**：把整篇文档（含公式、表格、代码块、引用）渲染成一张白底 PNG；默认 2 倍分辨率（约 1800 像素宽）。
-- **文件操作**：新建、打开、保存、另存为；支持把 `.md` / `.markdown` / `.tex` / `.txt` 文件拖到编辑区打开；保存为 UTF-8。
-- **错误定位**：公式写错时只在原位置显示红色错误框（含原始写法和 KaTeX 报错），不影响文档其他部分。
-- **原生窗口**：标准 WinForms 窗口、菜单、工具栏、状态栏、系统标题栏与系统对话框；编辑区支持撤销/重做和纯文本粘贴。
-- **离线可用**：markdown-it、KaTeX 与字体全部内置在 `wwwroot/vendor`，不依赖 CDN 或联网。
-- **命令行导出**：附带 `--export` 无界面批量导出模式，方便脚本调用。
+- **Live preview**: the document re-renders automatically while you edit Markdown; no manual refresh needed.
+- **Math formulas**: inline and display math rendered with KaTeX, as crisp as formulas on the web.
+- **PNG export**: renders the whole document (formulas, tables, code blocks, quotes) into a single white-background PNG; 2x resolution by default (about 1800 pixels wide).
+- **File handling**: New, Open, Save, Save As; drag `.md` / `.markdown` / `.tex` / `.txt` files onto the editor to open them; files are saved as UTF-8.
+- **Error location**: a broken formula shows a red error box in place (with the original source and the KaTeX message) and does not affect the rest of the document.
+- **Native window**: standard WinForms window, menu, tool bar, status bar, system title bar and system dialogs; the editor supports undo/redo and plain-text paste.
+- **Works offline**: markdown-it, KaTeX and the fonts are bundled in `wwwroot/vendor`, so no CDN or network access is required.
+- **Command-line export**: a `--export` headless mode for batch exports from scripts.
 
-## 快速开始
+## Quick start
 
-仓库里已包含构建好的 `dist/`，直接运行即可：
+The repository already contains a built `dist/`, so you can run it directly:
 
-1. 双击 `dist\weblatez.exe`（或根目录的 `run.bat`）。
-2. 左侧编辑 Markdown / LaTeX，右侧实时预览。
-3. 点击工具栏 **导出 PNG**（或按 `Ctrl+E`），选择保存位置，即可得到整篇文档的 PNG。
+1. Double-click `dist\weblatez.exe` (or `run.bat` in the repository root).
+2. Write Markdown / LaTeX on the left; the preview updates on the right.
+3. Click **Export PNG** in the tool bar (or press `Ctrl+E`) and choose where to save the PNG of the whole document.
 
-运行环境：
+Requirements:
 
-- Windows 10 / 11（x64）
-- Microsoft Edge WebView2 Runtime（Windows 11 及大多数 Windows 10 已自带；缺失时程序会提示，可从 <https://developer.microsoft.com/microsoft-edge/webview2/> 安装）
-- .NET 8 Desktop Runtime（`dist/` 为框架依赖发布；本机已具备。若需要完全独立的可执行文件，可按下方“从源码构建”使用自包含发布）
+- Windows 10 / 11 (x64)
+- Microsoft Edge WebView2 Runtime (included with Windows 11 and most Windows 10 installations; the app tells you if it is missing, and you can install it from <https://developer.microsoft.com/microsoft-edge/webview2/>)
+- .NET 8 Desktop Runtime (`dist/` is a framework-dependent build. For a fully standalone executable, use the self-contained publish described in Build from source below)
 
-## 快捷键
+## Keyboard shortcuts
 
-| 快捷键 | 功能 |
+| Shortcut | Action |
 | --- | --- |
-| `Ctrl+N` | 新建空白文档 |
-| `Ctrl+O` | 打开文档 |
-| `Ctrl+S` | 保存 |
-| `Ctrl+Shift+S` | 另存为 |
-| `Ctrl+E` | 导出 PNG |
-| `F5` | 重新渲染 |
-| `F9` | 隐藏 / 显示左侧编辑区（只读预览模式） |
-| `Ctrl+Z` / `Ctrl+Y` | 撤销 / 重做 |
-| `Ctrl+V` | 纯文本粘贴（不会带入网页字体和颜色） |
+| `Ctrl+N` | New blank document |
+| `Ctrl+O` | Open a document |
+| `Ctrl+S` | Save |
+| `Ctrl+Shift+S` | Save As |
+| `Ctrl+E` | Export PNG |
+| `F5` | Re-render |
+| `F9` | Hide / show the editor pane (read-only preview mode) |
+| `Ctrl+Z` / `Ctrl+Y` | Undo / redo |
+| `Ctrl+V` | Paste as plain text (no web fonts or colors) |
 
-## 支持的写法
+## Supported syntax
 
-### 数学公式
+### Math
 
-| 类型 | 写法 | 示例 |
+| Type | Syntax | Example |
 | --- | --- | --- |
-| 行内公式 | `$...$`、`\(...\)` | `$e^{i\pi}+1=0$` |
-| 独立公式 | `$$...$$`、`\[...\]` | `$$\int_0^1 x^2\,dx = \frac{1}{3}$$` |
-| LaTeX 环境 | `\begin{...}...\end{...}` | `\begin{aligned}...\end{aligned}`、`align*`、`pmatrix`、`bmatrix`、`cases`、`gather` 等 |
+| Inline math | `$...$`, `\(...\)` | `$e^{i\pi}+1=0$` |
+| Display math | `$$...$$`, `\[...\]` | `$$\int_0^1 x^2\,dx = \frac{1}{3}$$` |
+| LaTeX environments | `\begin{...}...\end{...}` | `\begin{aligned}...\end{aligned}`, `align*`, `pmatrix`, `bmatrix`, `cases`, `gather`, ... |
 
-- 代码块（```` ``` ````）和行内代码（`` `...` ``）中的内容保持原样，不会被当作公式解析。
-- 行内公式的 `$` 紧邻空白时不解析；像 `$5 and $10` 这样的价格写法、以及 `\$` 转义都不会误判为公式。
-- 公式由 **KaTeX** 渲染，支持其命令子集；`\label`、`\eqref`、`\ref` 等交叉引用命令不支持（可用 `\tag` 手动编号）。
-- 公式写错时预览会显示错误框，例如：
+- Content inside code blocks (```` ``` ````) and inline code (`` `...` ``) is left alone and never parsed as math.
+- An inline `$` next to whitespace is not treated as a delimiter, so prices such as `$5 and $10` and an escaped `\$` are not mistaken for math.
+- Formulas are rendered by **KaTeX**, which supports a subset of LaTeX commands; cross-reference commands such as `\label`, `\eqref` and `\ref` are not supported (use `\tag` to number formulas manually).
+- A broken formula shows an error box in the preview, for example:
 
-  ![公式错误提示示例](docs/export-error-sample.png)
+  ![Formula error example](docs/export-error-sample.png)
 
 ### Markdown
 
-标题、段落、粗体/斜体、有序/无序列表、引用、链接、图片、GFM 表格、行内代码、围栏代码块、分隔线等 `markdown-it` 默认支持的语法。
+Headings, paragraphs, bold/italic, ordered/unordered lists, quotes, links, images, GFM tables, inline code, fenced code blocks and horizontal rules, that is, everything `markdown-it` supports by default.
 
-- 原始 HTML 标签按普通文本显示（`html: false`），不会执行脚本或嵌入标签。
-- 点击 `http(s)://` 或 `mailto:` 链接会用系统默认浏览器打开，不会让预览区跳转。
-- 文档中的远程图片可以正常加载；导出时会最多等待 5 秒让图片加载完成。
+- Raw HTML tags are shown as plain text (`html: false`); no scripts or embedded tags are executed.
+- Clicking an `http(s)://` or `mailto:` link opens it in the system default browser instead of navigating the preview.
+- Remote images in a document load normally; during export the app waits up to 5 seconds for images to finish loading.
 
-## PNG 导出说明
+## PNG export
 
-- 导出的是**整篇文档**（不是当前可见区域）：程序临时把预览切换为 900 CSS 像素宽的白色页面（四周留白），用 Chromium 截取整页后恢复原预览布局。
-- 默认导出倍率为 **2 倍**，即约 **1800 像素宽**，公式和文字清晰；可在命令行用 `--scale` 指定大于 0 且不超过 4 的倍率（常用 1～3）。
-- Chromium 单张截图有尺寸上限，程序把最大边限制在 **16000 像素**；超长文档会自动降低倍率并在状态栏/命令行提示，不会生成损坏的图片。
-- 导出内容与预览一致：标题层级、表格、代码块、引用、公式错误框都会保留。
-- 界面中点击“导出 PNG”后，状态栏会显示实际像素尺寸和保存路径。
+- The export covers the **whole document** (not just the visible area): the app temporarily switches the preview to a white 900 CSS pixel wide page (with margins), captures the full page with Chromium, and then restores the normal preview layout.
+- The default scale is **2x**, about **1800 pixels wide**, which keeps text and formulas sharp; pass `--scale` on the command line with a value greater than 0 and no more than 4 (1 to 3 is typical).
+- Chromium has a maximum screenshot size, so the app caps the longest side at **16000 pixels**; a very long document automatically gets a lower scale and the status bar / command line says so, instead of producing a broken image.
+- The exported image matches the preview: heading levels, tables, code blocks, quotes and formula error boxes are all preserved.
+- After you click `Export PNG` in the interface, the status bar shows the actual pixel size and the saved path.
 
-示例导出图（1800 × 2538）：
+Sample export (1800 x 2594):
 
-![示例导出 PNG](docs/export-sample.png)
+![Sample exported PNG](docs/export-sample.png)
 
-## 命令行用法
+## Command line
 
 ```bat
-:: 打开图形界面（可附带要打开的文档）
+:: Open the GUI (optionally with a document)
 dist\weblatez.exe
 dist\weblatez.exe D:\notes\math.md
 
-:: 无界面导出整篇文档为 PNG（默认 2 倍）
+:: Export the whole document to PNG without a window (2x by default)
 dist\weblatez.exe --export D:\notes\math.md D:\notes\math.png
 
-:: 指定倍率（大于 0 且不超过 4）
+:: Choose a scale (greater than 0 and no more than 4)
 dist\weblatez.exe --export D:\notes\math.md D:\notes\math@3x.png --scale 3
 
-:: 查看帮助
+:: Show help
 dist\weblatez.exe --help
 ```
 
-- 成功时退出码为 `0`，并在标准输出打印 PNG 路径和实际像素尺寸。
-- 参数错误或导出失败时退出码非 `0`，错误信息写到标准错误。
-- 输出目录不存在时会自动创建。
+- On success the exit code is `0`, and the PNG path and actual pixel size are printed to standard output.
+- On a bad argument or a failed export the exit code is non-zero and the error goes to standard error.
+- A missing output directory is created automatically.
 
-## 从源码构建
+## Build from source
 
-需要：.NET 8 SDK、Node.js 18+。
+You need the .NET 8 SDK and Node.js 18+.
 
 ```bat
 npm install
-npm run vendor      :: 把 markdown-it / KaTeX 浏览器文件复制到 src\Weblatez\wwwroot\vendor
-npm test            :: 运行 18 项渲染单元测试
+npm run vendor      :: copy the markdown-it / KaTeX browser files into src\Weblatez\wwwroot\vendor
+npm test            :: run the 18 renderer unit tests
 dotnet build src\Weblatez\Weblatez.csproj -c Release
-npm run publish     :: 发布到 dist\
-run.bat             :: 启动 dist\weblatez.exe
+npm run publish     :: publish to dist\
+run.bat             :: start dist\weblatez.exe
 ```
 
-若需要不依赖 .NET 运行时的单文件版本，可执行（输出到 `dist-portable\`，体积约 65 MB）：
+For a single-file build that does not depend on the .NET runtime (output in `dist-portable\`, about 65 MB):
 
 ```bat
 dotnet publish src\Weblatez\Weblatez.csproj -c Release -r win-x64 --self-contained true ^
@@ -124,58 +124,58 @@ dotnet publish src\Weblatez\Weblatez.csproj -c Release -r win-x64 --self-contain
   -p:EnableCompressionInSingleFile=true -p:DebugType=none -o dist-portable
 ```
 
-> 单文件版首次启动时会解压运行时文件；如果系统临时目录不可写（部分受控环境），请使用 `dist\` 的框架依赖版本。
+> The single-file build extracts runtime files on first launch; if the system temporary directory is not writable (some managed environments), use the framework-dependent build in `dist\`.
 
-## 项目结构
+## Project structure
 
 ```text
 weblatez/
-├─ dist/                         已发布的程序（weblatez.exe + wwwroot 等）
-├─ run.bat                       启动 dist\weblatez.exe
-├─ docs/                         README 用截图
-├─ package.json                  npm 脚本与 markdown-it / KaTeX 依赖
+├─ dist/                         published app (weblatez.exe + wwwroot and friends)
+├─ run.bat                       starts dist\weblatez.exe
+├─ docs/                         screenshots used by the README
+├─ package.json                  npm scripts and the markdown-it / KaTeX dependencies
 ├─ scripts/
-│  ├─ copy-vendor.js             复制浏览器端依赖到 wwwroot\vendor
-│  └─ make-icon.ps1              生成应用图标（可选）
+│  ├─ copy-vendor.js             copies the browser dependencies into wwwroot\vendor
+│  └─ make-icon.ps1              generates the application icon (optional)
 ├─ tests/
-│  └─ renderer.test.js           Node 单元测试（渲染核心）
+│  └─ renderer.test.js           Node unit tests for the rendering core
 └─ src/Weblatez/
    ├─ Weblatez.csproj
-   ├─ Program.cs                 入口：图形界面 / --export / --help
-   ├─ MainForm.cs                原生 WinForms 主窗口与文件、编辑、导出逻辑
-   ├─ HeadlessExportForm.cs      命令行导出用的离屏窗口
-   ├─ WebViewBootstrap.cs        WebView2 初始化、本地资源服务、沙箱回退
-   ├─ PngExportService.cs        DevTools 截图并写出 PNG
+   ├─ Program.cs                 entry point: GUI / --export / --help
+   ├─ MainForm.cs                native WinForms main window, file, edit and export logic
+   ├─ HeadlessExportForm.cs      off-screen window used by the command-line exporter
+   ├─ WebViewBootstrap.cs        WebView2 setup, local asset serving, sandbox fallback
+   ├─ PngExportService.cs        DevTools screenshot and PNG writing
    ├─ Assets/app.ico
    └─ wwwroot/
-      ├─ index.html              预览页面骨架
-      ├─ app.js                  与宿主通信、渲染入口、导出布局
-      ├─ renderer.js             Markdown + LaTeX 渲染核心（浏览器 / Node 通用）
-      ├─ styles.css              简洁文档样式与导出样式
-      ├─ sample.md               启动时显示的示例文档
-      └─ vendor/                 markdown-it、KaTeX、字体及许可证
+      ├─ index.html              preview page skeleton
+      ├─ app.js                  host communication, render entry point, export layout
+      ├─ renderer.js             Markdown + LaTeX rendering core (browser / Node)
+      ├─ styles.css              document and export styles
+      ├─ sample.md               sample document shown at startup
+      └─ vendor/                 markdown-it, KaTeX, fonts and licenses
 ```
 
-## 实现要点
+## Implementation notes
 
-- **渲染核心**：`renderer.js` 给 markdown-it 注册了 `math_block` 与 `math_inline` 规则，支持 `$...$`、`\(...\)`、`$$...$$`、`\[...\]` 以及 `\begin{env}...\end{env}`；代码块和行内代码由 markdown-it 先行消费，因此公式规则不会误伤代码。
-- **预览页面**：WebView2 通过 `WebResourceRequested` 从 `wwwroot` 直接提供文件，页面运行在私有源 `https://weblatez.example`，离线、无需本地端口，也不依赖虚拟主机目录映射。
-- **PNG 导出**：JS 切换到导出样式并返回文档区域；宿主通过 `Page.captureScreenshot`（`captureBeyondViewport`）截取整页；最后恢复预览样式。
-- **沙箱回退**：默认以正常 Chromium 沙箱启动 WebView2。如果宿主环境无法创建沙箱渲染进程（例如某些受控/自动化会话），渲染进程会在加载前崩溃；程序检测到后会自动重建 WebView 控件并以 `--no-sandbox` 重试，用户无需手动设置。
-- **窗口**：主窗体使用 TableLayoutPanel + MenuStrip + ToolStrip + SplitContainer（RichTextBox + WebView2）+ StatusStrip，全部为系统标准控件。
+- **Rendering core**: `renderer.js` registers `math_block` and `math_inline` rules with markdown-it, supporting `$...$`, `\(...\)`, `$$...$$`, `\[...\]` and `\begin{env}...\end{env}`; code blocks and inline code are consumed by markdown-it first, so the math rules never touch code.
+- **Preview page**: WebView2 serves files straight from `wwwroot` through `WebResourceRequested`, and the page runs on the private origin `https://weblatez.example`, so it works offline with no local port and no virtual-host folder mapping.
+- **PNG export**: the JavaScript side switches to the export styles and returns the document rectangle; the host captures the full page with `Page.captureScreenshot` (`captureBeyondViewport`); finally the preview styles are restored.
+- **Sandbox fallback**: WebView2 starts with the normal Chromium sandbox. If the host environment cannot create sandboxed renderer processes (some managed or automated sessions), the renderer crashes before loading; the app detects this, recreates the WebView control and retries with `--no-sandbox`, with no manual setup.
+- **Window**: the main form uses TableLayoutPanel + MenuStrip + ToolStrip + SplitContainer (RichTextBox + WebView2) + StatusStrip, all standard system controls.
 
-## 已知限制
+## Known limitations
 
-- 文本文件按 UTF-8 读写（`File.ReadAllText` 会自动识别 BOM）；不自动识别 GBK/GB18030 编码。
-- 数学公式支持范围以 KaTeX 为准，不是完整 LaTeX 编译器；不支持文档级命令、宏定义文件、TikZ 等。
-- 导出为单张长图，不自动分页；超过 16000 像素高时会自动降低倍率。
-- 超长公式块在预览中横向滚动；导出时按 900px 宽度排版，过宽的公式会被页面宽度裁剪。
-- `dist/` 是框架依赖发布，需要 .NET 8 Desktop Runtime；如要免运行时依赖，请使用上面的单文件发布命令。
+- Text files are read and written as UTF-8 (`File.ReadAllText` detects a BOM); GBK/GB18030 encodings are not detected automatically.
+- Math support follows KaTeX and is not a full LaTeX compiler; document-level commands, macro definition files, TikZ and similar are not supported.
+- The export is a single long image with no pagination; above 16000 pixels in height the scale is reduced automatically.
+- Very wide formula blocks scroll horizontally in the preview; during export the page is laid out at 900px width, so formulas wider than the page are clipped.
+- `dist/` is a framework-dependent build and needs the .NET 8 Desktop Runtime; for a runtime-free build use the single-file publish command above.
 
-## 第三方组件
+## Third-party components
 
-- [markdown-it](https://github.com/markdown-it/markdown-it) 14.4.1 — MIT
-- [KaTeX](https://katex.org/) 0.16.47 — MIT
-- Microsoft Edge WebView2 — 随 Windows 提供的系统组件
+- [markdown-it](https://github.com/markdown-it/markdown-it) 14.4.1 - MIT
+- [KaTeX](https://katex.org/) 0.16.47 - MIT
+- Microsoft Edge WebView2 - a system component shipped with Windows
 
-对应许可证文件位于 `src/Weblatez/wwwroot/vendor/`。
+The corresponding license files are in `src/Weblatez/wwwroot/vendor/`.

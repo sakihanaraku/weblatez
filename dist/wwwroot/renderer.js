@@ -93,7 +93,7 @@
   function errorHtml(tex, message, displayMode, md) {
     var esc = md.utils.escapeHtml;
     return '<span class="math-error' + (displayMode ? ' math-error-block' : '') + '" role="alert">' +
-      '<span class="math-error-title">LaTeX 渲染失败</span>' +
+      '<span class="math-error-title">LaTeX render failed</span>' +
       '<code class="math-error-source">' + esc(tex) + '</code>' +
       '<span class="math-error-message">' + esc(message) + '</span>' +
       '</span>';

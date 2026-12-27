@@ -23,7 +23,7 @@ public sealed class HeadlessExportForm : Form
         _outputPath = outputPath;
         _scale = scale;
 
-        Text = "weblatez 导出";
+        Text = "weblatez export";
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.Manual;
         Location = new Point(-32000, -32000);

@@ -18,7 +18,7 @@
     <ApplicationVisualStyles>true</ApplicationVisualStyles>
     <ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>
     <ApplicationDefaultFont>Microsoft YaHei UI, 9pt</ApplicationDefaultFont>
-    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <!-- WebView2 ships a WPF assembly referencing WindowsBase 5.0; harmless in this WinForms app. -->
     <NoWarn>$(NoWarn);MSB3277</NoWarn>
   </PropertyGroup>

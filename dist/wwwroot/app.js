@@ -17,7 +17,7 @@
   }
 
   function setEmptyState() {
-    paper.innerHTML = '<p class="empty-hint">在左侧输入 Markdown 与 LaTeX 公式，这里会实时显示渲染结果。</p>';
+    paper.innerHTML = '<p class="empty-hint">Type Markdown and LaTeX math on the left; the rendered result appears here in real time.</p>';
     lastStats = { mathCount: 0, errors: [] };
     post({ type: 'rendered', mathCount: 0, errorCount: 0, errors: [] });
   }
@@ -49,7 +49,7 @@
       box.className = 'math-error math-error-block';
       var title = document.createElement('span');
       title.className = 'math-error-title';
-      title.textContent = '渲染失败';
+      title.textContent = 'Render failed';
       var detail = document.createElement('span');
       detail.className = 'math-error-message';
       detail.textContent = message;

@@ -34,7 +34,7 @@ public static class WebViewBootstrap
         var wwwRoot = WwwRoot;
         if (!File.Exists(Path.Combine(wwwRoot, "index.html")))
         {
-            throw new DirectoryNotFoundException("找不到预览资源目录：" + wwwRoot);
+            throw new DirectoryNotFoundException("Preview assets directory not found: " + wwwRoot);
         }
 
         var userDataFolder = Path.Combine(
@@ -181,7 +181,7 @@ public static class WebViewBootstrap
             {
                 if (crashSignal.Task.IsCompleted)
                 {
-                    throw new RendererCrashedException("预览渲染进程意外退出（" + crashSignal.Task.Result + "）。");
+                    throw new RendererCrashedException("The preview renderer process exited unexpectedly (" + crashSignal.Task.Result + ").");
                 }
 
                 Task<string>? scriptTask = null;
@@ -206,7 +206,7 @@ public static class WebViewBootstrap
                             CancellationToken.None,
                             TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously,
                             TaskScheduler.Default);
-                        throw new RendererCrashedException("预览渲染进程意外退出（" + crashSignal.Task.Result + "）。");
+                        throw new RendererCrashedException("The preview renderer process exited unexpectedly (" + crashSignal.Task.Result + ").");
                     }
 
                     var raw = string.Empty;
@@ -227,11 +227,11 @@ public static class WebViewBootstrap
 
                 if (navigationError != null)
                 {
-                    throw new InvalidOperationException("预览页面加载失败（" + navigationError + "）。");
+                    throw new InvalidOperationException("Failed to load the preview page (" + navigationError + ").");
                 }
                 if (DateTime.UtcNow >= deadline)
                 {
-                    throw new TimeoutException("预览页面加载超时。");
+                    throw new TimeoutException("Timed out while loading the preview page.");
                 }
                 await Task.Delay(50);
             }
