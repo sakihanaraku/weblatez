@@ -177,6 +177,10 @@ weblatez/
 
 - [markdown-it](https://github.com/markdown-it/markdown-it) 14.4.1 - MIT
 - [KaTeX](https://katex.org/) 0.16.47 - MIT
-- Microsoft Edge WebView2 - a system component shipped with Windows
+- Microsoft Edge WebView2 - the runtime is a system component shipped with Windows; the published app also bundles the `Microsoft.Web.WebView2` SDK assemblies, whose license terms ship with that NuGet package
 
 The corresponding license files are copied into `src/Weblatez/wwwroot/vendor/` by `npm run vendor`.
+
+## License
+
+weblatez is released under the [MIT License](LICENSE).
