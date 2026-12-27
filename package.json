@@ -1,0 +1,16 @@
+{
+  "name": "weblatez",
+  "version": "1.0.0",
+  "private": true,
+  "description": "weblatez: a small native Windows Markdown + LaTeX math renderer with PNG export.",
+  "scripts": {
+    "vendor": "node scripts/copy-vendor.js",
+    "test": "node tests/renderer.test.js",
+    "build": "node scripts/copy-vendor.js && dotnet build src/Weblatez/Weblatez.csproj -c Release",
+    "publish": "node scripts/copy-vendor.js && dotnet publish src/Weblatez/Weblatez.csproj -c Release -r win-x64 --self-contained false -o dist"
+  },
+  "dependencies": {
+    "katex": "^0.16.47",
+    "markdown-it": "^14.4.1"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+bin/
+obj/
+dist-portable/
+.vs/
+*.user
+*.suo
+src/Weblatez/bin/
+src/Weblatez/obj/
+test-output/
+
+# local agent workspace data
+.workbuddy-ai/
