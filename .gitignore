@@ -11,3 +11,7 @@ test-output/
 
 # local agent workspace data
 .workbuddy-ai/
+
+# build output (regenerate with npm run publish / npm run vendor)
+dist/
+src/Weblatez/wwwroot/vendor/
