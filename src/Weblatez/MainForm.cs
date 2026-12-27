@@ -999,7 +999,7 @@ public sealed class MainForm : Form
     private void ShowAbout()
     {
         const string text =
-            "weblatez 1.0.0\n\n" +
+            "weblatez 0.0.1a\n\n" +
             "A small Markdown + LaTeX math renderer that can export a whole document as a PNG image.\n\n" +
             "Rendering: markdown-it (MIT), KaTeX (MIT)\n" +
             "Preview engine: Microsoft Edge WebView2\n" +

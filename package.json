@@ -1,8 +1,9 @@
 {
   "name": "weblatez",
-  "version": "1.0.0",
+  "version": "0.0.1a",
   "private": true,
   "description": "weblatez: a small native Windows Markdown + LaTeX math renderer with PNG export.",
+  "license": "MIT",
   "scripts": {
     "vendor": "node scripts/copy-vendor.js",
     "test": "node tests/renderer.test.js",

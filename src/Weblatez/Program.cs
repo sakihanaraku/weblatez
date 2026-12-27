@@ -118,7 +118,7 @@ internal static class Program
 
     private static void ShowHelp()
     {
-        Console.WriteLine("weblatez 1.0.0 - Markdown + LaTeX math renderer");
+        Console.WriteLine("weblatez 0.0.1a - Markdown + LaTeX math renderer");
         Console.WriteLine();
         Console.WriteLine("Usage:");
         Console.WriteLine("  weblatez.exe [document.md]                      Open the GUI (optionally with a document)");

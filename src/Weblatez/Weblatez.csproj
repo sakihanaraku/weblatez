@@ -9,7 +9,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>weblatez</AssemblyName>
     <RootNamespace>Weblatez</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>0.0.1</Version>
+    <InformationalVersion>0.0.1a</InformationalVersion>
     <Product>weblatez</Product>
     <AssemblyTitle>weblatez</AssemblyTitle>
     <Description>weblatez - Markdown + LaTeX math renderer with PNG export</Description>
