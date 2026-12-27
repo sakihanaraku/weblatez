@@ -136,8 +136,7 @@ weblatez/
 ├─ docs/                         screenshots used by the README
 ├─ package.json                  npm scripts and the markdown-it / KaTeX dependencies
 ├─ scripts/
-│  ├─ copy-vendor.js             copies the browser dependencies into wwwroot\vendor
-│  └─ make-icon.ps1              generates the application icon (optional)
+│  └─ copy-vendor.js             copies the browser dependencies into wwwroot\vendor
 ├─ tests/
 │  └─ renderer.test.js           Node unit tests for the rendering core
 └─ src/Weblatez/
@@ -147,7 +146,6 @@ weblatez/
    ├─ HeadlessExportForm.cs      off-screen window used by the command-line exporter
    ├─ WebViewBootstrap.cs        WebView2 setup, local asset serving, sandbox fallback
    ├─ PngExportService.cs        DevTools screenshot and PNG writing
-   ├─ Assets/app.ico
    └─ wwwroot/
       ├─ index.html              preview page skeleton
       ├─ app.js                  host communication, render entry point, export layout

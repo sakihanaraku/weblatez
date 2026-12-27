@@ -14,7 +14,6 @@
     <Product>weblatez</Product>
     <AssemblyTitle>weblatez</AssemblyTitle>
     <Description>weblatez - Markdown + LaTeX math renderer with PNG export</Description>
-    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationVisualStyles>true</ApplicationVisualStyles>
     <ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>

@@ -55,19 +55,6 @@ public sealed class MainForm : Form
         AllowDrop = true;
         KeyPreview = true;
 
-        try
-        {
-            var icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-            if (icon != null)
-            {
-                Icon = icon;
-            }
-        }
-        catch
-        {
-            // Keep the default icon if extraction fails.
-        }
-
         BuildMenu();
         BuildToolBar();
         BuildStatusBar();
